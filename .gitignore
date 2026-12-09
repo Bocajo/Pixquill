@@ -1,0 +1,7 @@
+# Built files: the exe goes on the GitHub Release page, not in the code
+Pixquill.exe
+*.log
+release/
+# Old PDFs (the handbook PDF is built by Tools\Make-Release.ps1)
+*.pdf
+Pixquill.ico.drawn

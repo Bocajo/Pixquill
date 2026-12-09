@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixquill 0.9.1 Beta User Guide</title>
+<style>
+@page { size: Letter; margin: 0.7in 0.75in 0.75in 0.75in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1B2430; }
+h1, h2, h3 { color: #0B2A5B; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 21pt; margin: 0 0 6pt 0; break-before: page; padding-bottom: 6pt; border-bottom: 2.5pt solid #1E6FD0; }
+h3 { font-size: 13pt; margin: 16pt 0 4pt 0; break-after: avoid; }
+p { margin: 0 0 7pt 0; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+figure { margin: 8pt 0 12pt 0; break-inside: avoid; }
+figure img { display: block; max-width: 100%; border: 1px solid #C9D2DE; border-radius: 4pt; }
+figcaption { font-size: 9pt; color: #4E5A6B; margin-bottom: 4pt; }
+.lead { font-size: 11.5pt; color: #33404F; }
+kbd { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; font-weight: 600; background: #EEF2F7; border: 1px solid #C2CCD8; border-bottom-width: 2px; border-radius: 3pt; padding: 0 4pt; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; break-inside: avoid; }
+th { background: #0B2A5B; color: #fff; text-align: left; padding: 4pt 7pt; font-weight: 600; }
+td { border-bottom: 1px solid #D5DCE6; padding: 3.5pt 7pt; vertical-align: top; }
+td:first-child { white-space: nowrap; width: 28%; }
+.two { display: flex; gap: 14pt; align-items: flex-start; break-inside: avoid; }
+.two > * { flex: 1; min-width: 0; }
+.tip { background: #E8F1FC; border: 1px solid #B9D3F2; border-radius: 5pt; padding: 7pt 10pt; margin: 8pt 0 12pt 0; break-inside: avoid; }
+.warn { background: #FFF6E0; border: 1px solid #F0D58A; border-radius: 5pt; padding: 7pt 10pt; margin: 8pt 0 12pt 0; break-inside: avoid; }
+.tip b, .warn b { color: #0B2A5B; }
+.cover { height: 9.4in; display: flex; flex-direction: column; }
+.cover img { width: 100%; border-radius: 6pt; }
+.cover h1 { font-size: 34pt; margin: 30pt 0 6pt 0; }
+.cover .sub { font-size: 14pt; color: #33404F; }
+.cover .meta { margin-top: auto; font-size: 10pt; color: #4E5A6B; border-top: 1px solid #C9D2DE; padding-top: 8pt; }
+.toc { list-style: none; padding: 0; font-size: 12pt; }
+.toc li { padding: 5pt 0; border-bottom: 1px dotted #B8C2CF; }
+.toc a { color: #0B2A5B; text-decoration: none; }
+.toc span { color: #4E5A6B; font-size: 10pt; }
+.small { font-size: 9pt; color: #4E5A6B; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+<img src="../Art/readme-banner.png" alt="Pixquill: Capture. Mark up. Share.">
+<h1>Pixquill User Guide</h1>
+<p class="sub">Screenshots, mark-up and screen recording for Windows. Free, and nothing you capture ever leaves your PC.</p>
+<div class="meta">Version 0.9.1 Beta · December 2026 · This is beta software: features may change and you may find bugs. Pixquill is free and open source under the MIT licence. It is not affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). Every picture in this guide uses a made-up order screen.</div>
+</section>
+
+<h2 id="contents">Contents</h2>
+<ol class="toc">
+<li><a href="#start">1. Getting started</a> <span>— install, the tray icon, settings, practice</span></li>
+<li><a href="#capture">2. Capturing the screen</a> <span>— areas, windows, scrolling pages, delays</span></li>
+<li><a href="#editor">3. Marking up in the editor</a> <span>— every tool, moving and changing marks</span></li>
+<li><a href="#private">4. Hiding private details</a> <span>— blur, blur all text, find private details</span></li>
+<li><a href="#image">5. Changing the picture</a> <span>— rotate, flip, resize, effects</span></li>
+<li><a href="#text-pin">6. Copying text and pinning</a></li>
+<li><a href="#record">7. Recording video and GIFs</a></li>
+<li><a href="#library">8. Recent captures and the library</a></li>
+<li><a href="#keys">9. Keyboard shortcuts</a></li>
+<li><a href="#help">10. Privacy, troubleshooting and reporting problems</a></li>
+</ol>
+
+<h2 id="start">1. Getting started</h2>
+<p class="lead">Pixquill is one small program. There is nothing to install and no account to make.</p>
+<h3>Run it</h3>
+<ol>
+<li>Unzip <b>Pixquill-0.9.1-Beta.zip</b> into any folder, for example your Documents folder.</li>
+<li>Double-click <b>Pixquill.exe</b>. It needs Windows 10 or 11 and nothing else.</li>
+<li>If Windows shows <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. Windows says this about any program that isn't signed by a company.</li>
+</ol>
+<div class="warn"><b>On a work computer:</b> check with your IT team before running a program they haven't approved.</div>
+<div class="tip"><b>This is a beta.</b> Pixquill is used every day, but it is still being finished. Menus and features may change between builds and you may find bugs. Keep your own copy of any capture that matters, and see chapter 10 for how to report a problem.</div>
+<h3>The welcome window and the tray icon</h3>
+<div class="two">
+<figure><figcaption>The welcome window appears the first time you run Pixquill.</figcaption><img src="shots/welcome.png" alt="Welcome window"></figure>
+<div>
+<p>Pixquill lives in the <b>system tray</b>, the row of small icons by the clock. You may need to click the <b>^</b> arrow to see it.</p>
+<ul>
+<li><b>Click</b> the tray icon to take a screenshot.</li>
+<li><b>Right-click</b> it for everything else: the library, recording, a delayed capture, settings, practice and exit.</li>
+<li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> anywhere to capture.</li>
+</ul>
+<p>Open the welcome window again any time from the tray menu → <b>About Pixquill</b>.</p>
+</div>
+</div>
+<h3>Settings</h3>
+<div class="two">
+<figure><figcaption>Tray menu → Settings…</figcaption><img src="shots/settings.png" alt="Settings window"></figure>
+<ul>
+<li><b>Save captures in</b>: the folder every capture is saved to.</li>
+<li><b>Capture hotkey</b>: click the box, then press the keys you want.</li>
+<li><b>Save as</b>: PNG for sharp pictures, or JPG for smaller files.</li>
+<li><b>Open the editor after each capture</b>: turn it off to just save and copy.</li>
+<li><b>Start with Windows</b>: Pixquill starts in the tray when you sign in.</li>
+</ul>
+</div>
+<h3>Practice in two minutes</h3>
+<p>Tray menu → <b>Practice the editor</b> (or <b>Practice</b> on the welcome window) opens a made-up order screen with a checklist of eight things to try. Each step ticks itself when you do it, in any order, and nothing is saved.</p>
+<figure><figcaption>The practice picture with its checklist.</figcaption><img src="shots/practice.png" alt="Practice editor with checklist"></figure>
+
+<h2 id="capture">2. Capturing the screen</h2>
+<p class="lead">Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> or click the tray icon. The screen freezes and dims, and a bar at the top lists what you can do.</p>
+<figure><figcaption>Point at a window and it lights up: click to capture it. The magnifier shows the exact pixel and its position.</figcaption><img src="shots/capture-hover.png" alt="Capture screen pointing at a window"></figure>
+<table>
+<tr><th>Do this</th><th>To</th></tr>
+<tr><td>Drag</td><td>Capture an area</td></tr>
+<tr><td>Click a window</td><td>Capture that window</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Capture the whole screen</td></tr>
+<tr><td><kbd>R</kbd></td><td>Capture the same area as last time</td></tr>
+<tr><td>Click <b>↓ Scrolling capture</b></td><td>Capture a whole scrolling page automatically</td></tr>
+<tr><td><kbd>S</kbd>, then drag</td><td>Scroll by hand, then click Done</td></tr>
+<tr><td><kbd>T</kbd>, then drag</td><td>Copy the words instead of a picture</td></tr>
+<tr><td><kbd>P</kbd>, then drag</td><td>Pin the area on top of everything</td></tr>
+<tr><td><kbd>V</kbd>, then drag</td><td>Record a video or GIF of the area</td></tr>
+<tr><td>Arrow keys</td><td>Nudge the pointer 1 pixel (10 with <kbd>Shift</kbd>)</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Cancel</td></tr>
+</table>
+<div class="two">
+<figure><figcaption>Dragging an area shows its size in pixels.</figcaption><img src="shots/capture-drag.png" alt="Dragging an area"></figure>
+<figure><figcaption>Press T to copy text: drag over the words you want.</figcaption><img src="shots/capture-text.png" alt="Copy text mode"></figure>
+</div>
+<p>Every capture is <b>saved</b> to your captures folder, <b>copied</b> to the clipboard so you can paste it straight away, and <b>opened in the editor</b>.</p>
+<h3>Whole scrolling pages</h3>
+<p>Point at a window that scrolls and click the blue <b>↓ Scrolling capture</b> button. Pixquill scrolls to the top, then down the page, and joins it into one tall picture. Move the mouse or press <kbd>Esc</kbd> to stop early. If the page won't scroll by itself, press <kbd>S</kbd>, drag over the part that scrolls, scroll it yourself and click <b>Done</b>.</p>
+<div class="tip"><b>Tip:</b> select just the part that scrolls, not the whole browser. Pages with videos or moving parts can stop a scrolling capture early.</div>
+<h3>Capturing after a delay</h3>
+<p>Tray menu → <b>Capture after a delay</b> waits 3, 5, 10, 15 or 30 seconds first, so you can open a menu or hover over something. A countdown shows in the corner of the screen. Click it to cancel.</p>
+
+<h2 id="editor">3. Marking up in the editor</h2>
+<p class="lead">The editor opens after each capture. Pick a tool, pick a colour and size, then drag on the picture.</p>
+<figure><figcaption>A capture marked up with a box, a bent arrow, numbered steps, blur, highlight and text.</figcaption><img src="shots/editor.png" alt="The editor with marks"></figure>
+<figure><figcaption>More → Show tool names puts a label under each icon.</figcaption><img src="shots/toolbar-names.png" alt="Toolbar with tool names"></figure>
+<table>
+<tr><th>Tool</th><th>Key</th><th>What it does</th></tr>
+<tr><td>Select</td><td><kbd>V</kbd></td><td>Click a mark to move it, resize it or change its colour</td></tr>
+<tr><td>Arrow · Curved arrow</td><td><kbd>A</kbd> · <kbd>Shift</kbd>+<kbd>A</kbd></td><td>Point at things. Drag the middle dot of any arrow or line to bend it</td></tr>
+<tr><td>Box · Oval · Star · Line</td><td><kbd>R</kbd> <kbd>O</kbd> <kbd>S</kbd> <kbd>L</kbd></td><td>Shapes. <kbd>F</kbd> fills them in. Hold <kbd>Shift</kbd> for squares, circles and 45° lines</td></tr>
+<tr><td>Callout bubble</td><td><kbd>K</kbd></td><td>A speech bubble with words in it</td></tr>
+<tr><td>Text</td><td><kbd>T</kbd></td><td>Click and type. <kbd>Enter</kbd> finishes</td></tr>
+<tr><td>Numbered steps</td><td><kbd>N</kbd></td><td>Click to place 1, 2, 3… in order</td></tr>
+<tr><td>Stamp</td><td><kbd>P</kbd></td><td>Tick, cross, warning, star, question, info or NEW</td></tr>
+<tr><td>Highlighter · Pen</td><td><kbd>H</kbd> · <kbd>D</kbd></td><td>See-through highlight, or draw freehand</td></tr>
+<tr><td>Eraser</td><td><kbd>E</kbd></td><td>Rub over marks to remove them</td></tr>
+<tr><td>Magnifier · Spotlight</td><td><kbd>M</kbd> · <kbd>G</kbd></td><td>Zoom in on a detail, or dim everything except one area</td></tr>
+<tr><td>Blur</td><td><kbd>B</kbd></td><td>Hide an area (see chapter 4)</td></tr>
+<tr><td>Crop</td><td><kbd>C</kbd></td><td>Cut the picture down to an area</td></tr>
+</table>
+<h3>Changing marks</h3>
+<ul>
+<li>Any tool can grab an existing mark: click it, then drag it or its handles.</li>
+<li><kbd>1</kbd>–<kbd>8</kbd> pick a colour. The three line buttons set the size.</li>
+<li><kbd>Delete</kbd> removes the selected mark. <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.</li>
+<li><b>Zoom</b> with − / + / Fit at the bottom right, or <kbd>Ctrl</kbd>+mouse wheel. Hold <kbd>Space</kbd> and drag to move around.</li>
+</ul>
+<h3>Finishing</h3>
+<p><kbd>Ctrl</kbd>+<kbd>C</kbd> copies the marked-up picture. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (or <b>Done</b>) saves, copies and closes. <kbd>Ctrl</kbd>+<kbd>S</kbd> saves a copy somewhere else. Your changes are saved when the editor closes.</p>
+
+<h2 id="private">4. Hiding private details</h2>
+<p class="lead">Always hide names, numbers and anything private before you share a screenshot.</p>
+<ul>
+<li><b>Blur an area</b> (<kbd>B</kbd>): drag over what you want hidden.</li>
+<li><b>Blur all text</b> (<kbd>Shift</kbd>+<kbd>B</kbd>, or the <b>Blur text</b> button): finds every line of words in the picture and blurs it.</li>
+<li><b>Blur private details</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>, or the arrow beside Blur text): looks for dates, phone numbers, email addresses and ID numbers, and blurs only those.</li>
+<li>To un-blur something, click the blurred box and press <kbd>Delete</kbd>.</li>
+</ul>
+<figure><figcaption>Blur all text: every line of words is hidden, the layout stays readable.</figcaption><img src="shots/blur-all-text.png" alt="Every line of text blurred" style="max-width: 78%"></figure>
+<div class="warn"><b>Check before you share.</b> Blur private details can't recognise names or addresses, and no automatic tool is perfect. Look over the picture yourself every time.</div>
+
+<h2 id="image">5. Changing the picture</h2>
+<div class="two">
+<div>
+<h3 style="margin-top: 0">The Image menu</h3>
+<p>Rotate right (<kbd>Ctrl</kbd>+<kbd>R</kbd>) or left (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>), flip, or resize. Your marks are drawn into the picture first, and Undo still works.</p>
+<figure><figcaption>The Image menu.</figcaption><img src="shots/image-menu.png" alt="Image menu"></figure>
+</div>
+<figure><figcaption>Resize picture or canvas (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>): by pixels or percent, or add space around it.</figcaption><img src="shots/resize.png" alt="Resize window"></figure>
+</div>
+<h3>Effects</h3>
+<p>The <b>Effects</b> menu adds a border, a drop shadow, rounded corners or a torn edge to the saved and copied picture. It can also make the picture smaller for email and chat.</p>
+<div class="two">
+<figure><figcaption>Border, shadow and rounded corners.</figcaption><img src="shots/fx-round-shadow.png" alt="Rounded corners and shadow" style="border: 0"></figure>
+<figure><figcaption>Torn edge with a shadow.</figcaption><img src="shots/fx-torn.png" alt="Torn edge" style="border: 0"></figure>
+</div>
+
+<h2 id="text-pin">6. Copying text and pinning</h2>
+<h3>Copy the words out of anything</h3>
+<p>On the capture screen press <kbd>T</kbd> and drag over some words. Pixquill reads them with the text reader built into Windows and copies them, so you can paste text instead of a picture. In the editor, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (or <b>Copy text</b>) copies the words in the current picture.</p>
+<h3>Pin a picture on top</h3>
+<p>A pin floats above all your other windows, handy for copying numbers from one screen into another or following steps. Press <kbd>P</kbd> on the capture screen and drag an area, or press <kbd>Ctrl</kbd>+<kbd>P</kbd> (or <b>Pin</b>) in the editor. Right-click a pin for more choices, such as see-through and actual size. Tray menu → <b>Close all pins</b> clears them.</p>
+<figure><figcaption>A pinned capture floating on top.</figcaption><img src="shots/pin.png" alt="A pinned picture" style="max-width: 78%"></figure>
+
+<h2 id="record">7. Recording video and GIFs</h2>
+<div class="tip"><b>Nothing to install.</b> Recording is built into Pixquill. It uses the video engine that comes with Windows, so MP4s play on any PC, phone or chat app.</div>
+<ol>
+<li>Press <kbd>V</kbd> on the capture screen (or tray menu → <b>Record the screen</b>) and drag the area to record.</li>
+<li>Choose on the bar: <b>MP4</b> or <b>GIF</b>, the <b>microphone</b>, and whether the <b>pointer</b> shows.</li>
+<li>Click <b>Record</b>. A 3-2-1 countdown runs first.</li>
+<li>Click <b>Stop</b>, or press the capture hotkey again, to finish.</li>
+</ol>
+<figure><figcaption>Before recording: pick the format, microphone and pointer, then Record.</figcaption><img src="shots/record-bar.png" alt="Record bar"></figure>
+<figure><figcaption>While recording: the time runs on the left, Stop is on the right.</figcaption><img src="shots/record-bar-recording.png" alt="Recording bar"></figure>
+<div class="two">
+<figure><figcaption>When it's done: play it, show it in its folder, copy the file to paste into chat or email, make a GIF, or delete it.</figcaption><img src="shots/record-done.png" alt="Recording saved window"></figure>
+<div>
+<p><b>MP4</b> is best for longer recordings and has sound from your microphone. <b>GIF</b> has no sound but plays anywhere, including chat and email, which makes it good for a few seconds of "click here, then here".</p>
+<p>Only the <b>microphone</b> is recorded. Sound playing on the PC itself isn't recorded yet.</p>
+<p>You can also start a recording from a shortcut with <b>Pixquill.exe record</b>.</p>
+</div>
+</div>
+
+<h2 id="library">8. Recent captures and the library</h2>
+<h3>Recent captures in the editor</h3>
+<p>The strip on the right of the editor shows your newest captures (<kbd>F9</kbd> hides or shows it).</p>
+<ul>
+<li>Click one to edit it. Type in the search box to find words inside your captures.</li>
+<li>Drag a thumbnail out of the strip to share it as a file.</li>
+<li><kbd>Ctrl</kbd>- or <kbd>Shift</kbd>-click to pick several, then drag, delete, copy or <b>Combine</b> them into one picture (right-click).</li>
+<li>Click the ☆ on a thumbnail to keep it at the top. Hover for a bigger preview.</li>
+<li>Point at one and press <kbd>Delete</kbd>. <b>Undo</b> appears for a few seconds.</li>
+<li><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> steps to the newer or older capture.</li>
+</ul>
+<h3>The library</h3>
+<p>Tray menu → <b>Library</b> shows every capture you've taken. Search by any words that appear in the pictures, by file name or by date. Double-click one to open it in the editor.</p>
+<div class="tip"><b>Tip:</b> because Pixquill reads the words in every capture, you can find last month's screenshot of an error by searching for a word in the error message.</div>
+
+<h2 id="keys">9. Keyboard shortcuts</h2>
+<p>Press <kbd>F1</kbd> in the editor to see this sheet at any time.</p>
+<figure><img src="shots/shortcuts.png" alt="Keyboard shortcuts sheet"></figure>
+
+<h2 id="help">10. Privacy, troubleshooting and reporting problems</h2>
+<h3>Privacy</h3>
+<ul>
+<li>Pixquill has no internet features at all: no account, no update checks, no uploads. Your pictures stay in your captures folder.</li>
+<li>Reading text uses the text reader built into Windows, on your PC.</li>
+<li>Captures are kept until you delete them. If you capture private or patient information, delete it when you're done, and follow your workplace's rules.</li>
+</ul>
+<h3>Troubleshooting</h3>
+<table>
+<tr><th>Problem</th><th>Try this</th></tr>
+<tr><td>"Windows protected your PC"</td><td>Click More info → Run anyway, or ask IT. Pixquill isn't signed by a company.</td></tr>
+<tr><td>Antivirus warns about it</td><td>Programs that capture the screen and use a global hotkey can look suspicious. The full source code is included in the source zip.</td></tr>
+<tr><td>The hotkey does nothing</td><td>Another program may use Ctrl+Shift+X. Pick a different hotkey in Settings.</td></tr>
+<tr><td>Recording won't start</td><td>The record bar says why. Try a smaller area, or choose No microphone if the microphone is busy in another app.</td></tr>
+<tr><td>No sound in a recording</td><td>Choose a microphone on the record bar. If it couldn't be used, the bar and the "recording saved" window say why. GIFs never have sound. PC sound isn't recorded.</td></tr>
+<tr><td>Scrolling capture stops early</td><td>Select only the part that scrolls, or press S and scroll by hand.</td></tr>
+<tr><td>Can't find a capture</td><td>Tray menu → Library, and search for a word that was in the picture.</td></tr>
+</table>
+<h3>Reporting a problem</h3>
+<p>Because this is a beta, problem reports really help. Tell the person who gave you Pixquill:</p>
+<ul>
+<li>what you were doing, what you expected, and what happened instead;</li>
+<li>a screenshot if you can take one (with anything private blurred);</li>
+<li>the <b>pixquill.log</b> file from the folder Pixquill.exe is in, and the version from the tray menu → <b>About Pixquill</b>.</li>
+</ul>
+<p class="small">Pixquill 0.9.1 Beta · Provided as-is, without warranty. Free and open source under the MIT licence. Not affiliated with TechSmith or Microsoft. Snagit is a trademark of TechSmith Corporation; Windows is a trademark of Microsoft Corporation.</p>
+
+</body>
+</html>

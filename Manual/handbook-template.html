@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixquill 0.9.1 Beta – Handbook</title>
+<style>
+/* ---------- pages ---------- */
+@page {
+  size: Letter; margin: 0.7in 0.75in 0.8in 0.75in;
+  @bottom-left  { content: "Pixquill 0.9.1 Beta · Handbook"; font: 8pt "Segoe UI", Arial, sans-serif; color: #7A8597; }
+  @bottom-right { content: "Page " counter(page); font: 8pt "Segoe UI", Arial, sans-serif; color: #7A8597; }
+}
+@page cover    { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page brochure { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page facts    { margin: 0.55in 0.6in 0.75in 0.6in; }
+
+/* ---------- user guide styles (from manual.html) ---------- */
+{{GUIDE_CSS}}
+
+/* ---------- handbook additions ---------- */
+.eyebrow { display: block; font-size: 9pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #1E6FD0; margin-bottom: 4pt; }
+.beta-pill { display: inline-block; background: #FFB020; color: #2B1A00; font-weight: 700; font-size: 9pt; letter-spacing: 0.1em; text-transform: uppercase; padding: 3pt 9pt; border-radius: 99pt; }
+
+.hb-cover { page: cover; width: 8.5in; height: 10.99in; overflow: hidden; display: flex; flex-direction: column; background: #F6F8FB; }
+.hb-cover > img { width: 100%; height: 4.1in; object-fit: cover; display: block; }
+.hb-cover .in { padding: 0.45in 0.75in 0.55in 0.75in; display: flex; flex-direction: column; flex: 1; }
+.hb-cover h1 { font-size: 40pt; margin: 10pt 0 2pt 0; }
+.hb-cover .sub { font-size: 14pt; color: #33404F; margin: 0 0 22pt 0; }
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; }
+.parts a { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #DCE3EC; border-radius: 9pt; padding: 11pt 12pt; }
+.parts .n { font-size: 9pt; font-weight: 700; letter-spacing: 0.1em; color: #1E6FD0; text-transform: uppercase; }
+.parts .t { display: block; font-size: 13pt; font-weight: 600; color: #0B2A5B; margin: 3pt 0 4pt 0; }
+.parts .d { font-size: 9.5pt; color: #4E5A6B; line-height: 1.4; }
+.hb-cover .meta { margin-top: auto; font-size: 9.5pt; color: #4E5A6B; border-top: 1px solid #C9D2DE; padding-top: 8pt; }
+
+.hb-toc h2 { break-before: auto; }
+.toc-part { margin: 14pt 0 2pt 0; font-size: 12.5pt; font-weight: 600; color: #0B2A5B; display: flex; justify-content: space-between; border-bottom: 1.5pt solid #1E6FD0; padding-bottom: 3pt; }
+.toc-part a { color: inherit; text-decoration: none; }
+.toc2 { list-style: none; padding: 0; margin: 0; font-size: 10.5pt; }
+.toc2 li { display: flex; justify-content: space-between; gap: 10pt; padding: 3.5pt 0 3.5pt 12pt; border-bottom: 1px dotted #B8C2CF; margin: 0; }
+.toc2 a { color: #1B2430; text-decoration: none; }
+.toc2 .pg, .toc-part .pg { color: #4E5A6B; font-variant-numeric: tabular-nums; }
+.beta-box { margin-top: 18pt; background: #FFF6E0; border: 1px solid #F0D58A; border-radius: 6pt; padding: 10pt 13pt; break-inside: avoid; }
+.beta-box h3 { margin: 0 0 4pt 0; font-size: 12pt; }
+.beta-box ul { margin: 0; }
+
+/* ---------- brochure (2 full-bleed pages) ---------- */
+.bro { page: brochure; width: 8.5in; height: 10.99in; overflow: hidden; box-sizing: border-box; background: #F6F8FB; color: #16202E; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.4; break-after: page; }
+.bro h1, .bro h2 { break-before: auto; border: 0; padding: 0; }
+.bro-front { display: flex; flex-direction: column; }
+.bro-front > img { width: 816px; height: 352px; object-fit: cover; display: block; }
+.bro-head { padding: 26px 48px 0 48px; display: flex; flex-direction: column; gap: 8px; }
+.bro h1 { margin: 0; font-size: 34px; line-height: 1.15; color: #0B2A5B; font-weight: 700; }
+.bro .intro { margin: 0; font-size: 15px; line-height: 1.5; color: #3A4657; }
+.feat { padding: 22px 48px 0 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.feat > div { background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; }
+.feat .h { display: flex; align-items: center; gap: 10px; }
+.feat .ic { width: 34px; height: 34px; border-radius: 9px; background: #0B2A5B; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.feat .ic img { width: 22px; height: 22px; }
+.feat h2 { margin: 0; font-size: 15px; font-weight: 600; color: #16202E; }
+.feat p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #3A4657; }
+.bro-bar { margin-top: auto; background: #0B2A5B; color: #fff; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.bro-bar b { font-size: 18px; }
+.bro-bar span { font-size: 13px; color: #C9D6EA; }
+.bro-back { padding: 46px 48px 40px 48px; display: flex; flex-direction: column; gap: 18px; }
+.bro-back .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #0B2A5B; }
+.bro-back .logo img { width: 36px; height: 36px; }
+.bro table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #DCE3EC; font-size: 13px; margin: 0; }
+.bro th { background: #0B2A5B; color: #fff; padding: 9px 14px; font-weight: 600; text-align: center; }
+.bro th:first-child { text-align: left; }
+.bro td { padding: 6.5px 14px; border-top: 1px solid #DCE3EC; border-bottom: 0; text-align: center; white-space: normal; width: auto; }
+.bro td:first-child { text-align: left; line-height: 1.35; }
+.bro td.p { color: #0B6B3A; font-weight: 600; width: 190px; }
+.bro td.s { color: #3A4657; width: 150px; }
+.bro .ok { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.duo > div { background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 15px 18px; }
+.duo > div.blue { background: #E8F1FC; border-color: #B9D3F2; }
+.duo h2 { margin: 0 0 7px 0; font-size: 15px; font-weight: 600; color: #0B2A5B; }
+.duo ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: #3A4657; }
+.duo li { margin: 0; }
+.bro .fine { margin: auto 0 0 0; font-size: 11.5px; line-height: 1.5; color: #5A6575; }
+
+/* ---------- fact sheet, scoped (from it-fact-sheet.html) ---------- */
+.fs { page: facts; break-before: page; font-size: 9.6pt; line-height: 1.42; }
+{{FACTS_CSS}}
+.fs h2 { break-before: auto; }
+.fs td:first-child { white-space: normal; }
+.fs .eyebrow { margin-bottom: 6pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<section class="hb-cover">
+<img src="../Art/readme-banner.png" alt="Pixquill: Capture. Mark up. Share.">
+<div class="in">
+<div><span class="beta-pill">Public beta · Version 0.9.1</span></div>
+<h1>Pixquill handbook</h1>
+<p class="sub">Screenshots, mark-up and screen recording for Windows. Free, open source, and nothing you capture ever leaves your PC.</p>
+<div class="parts">
+<a href="#part1"><span class="n">Part 1</span><span class="t">Brochure</span><span class="d">What Pixquill does, and how it compares with Snagit.</span></a>
+<a href="#start"><span class="n">Part 2</span><span class="t">User guide</span><span class="d">How to capture, mark up, hide private details, record and find captures.</span></a>
+<a href="#part3"><span class="n">Part 3</span><span class="t">IT security fact sheet</span><span class="d">What it touches on a PC, how to check it, and its known limits.</span></a>
+</div>
+<div class="meta">Version 0.9.1 Beta · December 2026 · Pixquill is free and open source under the MIT licence and is provided as-is, without warranty. It is not affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). Every picture in this handbook uses a made-up order screen.</div>
+</div>
+</section>
+
+<!-- ======================= CONTENTS ======================= -->
+<section class="hb-toc">
+<h2 id="contents">Contents</h2>
+<div class="toc-part"><a href="#part1">Part 1 · Brochure</a><span class="pg">{{P_BRO}}</span></div>
+<ul class="toc2">
+<li><a href="#part1">Everything you use Snagit for. Free.</a><span class="pg">{{P_BRO}}</span></li>
+<li><a href="#part1b">Pixquill compared with Snagit</a><span class="pg">{{P_BRO2}}</span></li>
+</ul>
+<div class="toc-part"><a href="#start">Part 2 · User guide</a><span class="pg">{{P_start}}</span></div>
+<ul class="toc2">
+{{GUIDE_TOC}}
+</ul>
+<div class="toc-part"><a href="#part3">Part 3 · IT security fact sheet</a><span class="pg">{{P_FACTS}}</span></div>
+<ul class="toc2">
+<li><a href="#part3">Build it yourself, what it touches, how to check it, known limits, file hash</a><span class="pg">{{P_FACTS}}</span></li>
+</ul>
+<div class="beta-box">
+<h3>About this beta</h3>
+<ul>
+<li><b>Version 0.9.1 Beta</b> is an early version shared beyond home. It is used every day, but it is not finished: menus and features may change, and you may find bugs.</li>
+<li>It is free and provided <b>as-is, without warranty</b> (MIT licence). Keep your own copy of any capture that matters.</li>
+<li>Found a problem? Chapter 10 says what to send. Each new build has a new file hash; Part 3 shows how to check it.</li>
+</ul>
+</div>
+</section>
+
+<!-- ======================= PART 1: BROCHURE ======================= -->
+<section class="bro bro-front" id="part1">
+<img src="../Art/readme-banner.png" alt="Pixquill: Capture. Mark up. Share.">
+<div class="bro-head">
+<div><span class="beta-pill">Free public beta</span></div>
+<h1>Everything you use Snagit for. Free.</h1>
+<p class="intro">Pixquill is a free, open-source screenshot and screen-recording tool for Windows. One small program, no install, no account, and nothing you capture ever leaves your PC.</p>
+</div>
+<div class="feat">
+<div><div class="h"><div class="ic"><img src="../Art/app/menu-capture.png" alt=""></div><h2>Capture anything</h2></div><p>An area, a window or the whole screen with Ctrl+Shift+X. Whole scrolling pages, a timed delay, or the same spot again.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/tool-arrow.png" alt=""></div><h2>Mark it up</h2></div><p>Arrows that bend, boxes, callouts, numbered steps, stamps, text, highlighter, pen, magnifier and spotlight.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/tool-blur.png" alt=""></div><h2>Hide private details</h2></div><p>Blur an area, blur every word at once, or let it find dates, phone numbers, emails and ID numbers for you.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/v12-video.png" alt=""></div><h2>Record video or GIF</h2></div><p>Record part of the screen as an MP4 with your microphone, or as a GIF to drop into chat. Built in: nothing extra to install.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/tool-copytext.png" alt=""></div><h2>Copy the text</h2></div><p>Drag over anything on screen and get the words, not a picture. Uses the text reader built into Windows.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/tool-pin.png" alt=""></div><h2>Pin it on top</h2></div><p>Keep a capture floating over your other windows while you copy numbers or follow steps.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/menu-library.png" alt=""></div><h2>Find any capture</h2></div><p>Every capture is kept and searchable by the words inside the picture, by name or by date.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/v12-resize.png" alt=""></div><h2>Polish and share</h2></div><p>Borders, shadows, rounded or torn edges. Rotate, flip, resize, combine captures, shrink for email.</p></div>
+<div><div class="h"><div class="ic"><img src="../Art/app/more-edit.png" alt=""></div><h2>Learn it in 2 minutes</h2></div><p>A built-in practice screen with a checklist that ticks itself as you try each tool. Nothing is saved.</p></div>
+</div>
+<div class="bro-bar"><b>Free · Open source · Private</b><span>Windows 10 and 11 · MIT licence · Version 0.9.1 Beta</span></div>
+</section>
+
+<section class="bro bro-back" id="part1b">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="logo"><img src="../Art/app/logo-128.png" alt="Pixquill logo">Pixquill <span class="beta-pill" style="margin-left: 4px">Beta</span></div>
+<h1>Why pay for a screenshot tool?</h1>
+<p class="intro" style="font-size: 14px">Most of us use Snagit to grab part of the screen, add an arrow or a box, blur something private and paste it into an email or a ticket. Pixquill does all of that, and the rest of the everyday list, at no cost.</p>
+</div>
+<table>
+<tr><th>What you need</th><th>Pixquill</th><th>Snagit</th></tr>
+{{BRO_ROWS}}
+</table>
+<div class="duo">
+<div>
+<h2>Where Snagit is still ahead</h2>
+<ul>
+<li>A finished, supported product: Pixquill is a beta</li>
+<li>Recording the PC's own sound and a webcam</li>
+<li>Trimming and editing videos after recording</li>
+<li>Ready-made templates and cloud share links</li>
+<li>A Mac version, a signed installer and vendor support</li>
+</ul>
+</div>
+<div class="blue">
+<h2>Try the beta</h2>
+<ul style="color: #16202E">
+<li>Unzip and run Pixquill.exe: no install, no account</li>
+<li>Press Ctrl+Shift+X to capture, or try the 2-minute practice</li>
+<li>Video and GIF recording are built in: nothing else to install</li>
+<li>At work, check with IT first: Part 3 is written for them</li>
+<li>Found a bug? Tell whoever shared Pixquill with you</li>
+</ul>
+</div>
+</div>
+<p class="fine">* Snagit is sold as a yearly subscription for each person. Third-party listings put it at about $39 a year per user in December 2026; check techsmith.com for the current price. Pixquill is free under the MIT licence, provided as-is without warranty, and is not affiliated with TechSmith. Snagit is a trademark of TechSmith Corporation.</p>
+</section>
+
+<!-- ======================= PART 2: USER GUIDE ======================= -->
+{{GUIDE_BODY}}
+
+<!-- ======================= PART 3: IT FACT SHEET ======================= -->
+<section class="fs" id="part3">
+<span class="eyebrow">Part 3 · IT security fact sheet</span>
+{{FACTS_BODY}}
+</section>
+
+</body>
+</html>

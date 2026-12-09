@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixquill 0.9.1 Beta – Security fact sheet for IT</title>
+<style>
+@page { size: Letter; margin: 0.55in 0.6in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1B2430; }
+h1 { font-size: 18pt; color: #0B2A5B; margin: 0; }
+h2 { font-size: 11pt; color: #0B2A5B; margin: 10pt 0 3pt 0; padding-bottom: 2pt; border-bottom: 1.5pt solid #1E6FD0; }
+p { margin: 0 0 5pt 0; }
+ul { margin: 0 0 5pt 0; padding-left: 14pt; }
+li { margin-bottom: 1.5pt; }
+code { font-family: Consolas, monospace; font-size: 8.6pt; background: #EEF2F7; padding: 0 3pt; border-radius: 2pt; }
+.head { display: flex; align-items: center; gap: 10pt; padding-bottom: 6pt; }
+.head img { width: 40pt; height: 40pt; }
+.head .sub { color: #4E5A6B; font-size: 9.5pt; }
+.box { background: #E8F1FC; border: 1px solid #B9D3F2; border-radius: 4pt; padding: 6pt 9pt; margin: 6pt 0; }
+.warn { background: #FFF6E0; border: 1px solid #F0D58A; border-radius: 4pt; padding: 6pt 9pt; margin: 6pt 0; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2pt 0 4pt 0; }
+td { border-bottom: 1px solid #D5DCE6; padding: 2.5pt 6pt; vertical-align: top; }
+td:first-child { width: 24%; font-weight: 600; color: #0B2A5B; }
+.cols { display: flex; gap: 14pt; }
+.cols > div { flex: 1; min-width: 0; }
+.hash { font-family: Consolas, monospace; font-size: 8.4pt; word-break: break-all; }
+.foot { margin-top: 14pt !important; }
+.foot { font-size: 8pt; color: #4E5A6B; margin-top: 8pt; border-top: 1px solid #C9D2DE; padding-top: 4pt; }
+</style>
+</head>
+<body>
+<div class="head">
+<img src="../Art/app/logo-128.png" alt="Pixquill logo">
+<div><h1>Pixquill 0.9.1 Beta – security fact sheet for IT</h1>
+<div class="sub">A free, open-source (MIT) screenshot, mark-up and screen-recording tool for Windows 10 and 11</div></div>
+</div>
+
+<div class="box"><b>In short:</b> Pixquill has no network code, needs no admin rights, installs nothing, and is one readable source file that you can review and compile yourself with the C# compiler already in Windows. You never need to trust a pre-built exe.</div>
+
+<h2>1. Build it yourself from source</h2>
+<ul>
+<li>The whole program is one C# file, <code>Pixquill.cs</code> (about 8,100 lines), plus icon pictures. They are all in <code>Pixquill-0.9.1-Beta-source.zip</code>.</li>
+<li>To build, run <code>Build.ps1</code> in PowerShell. It calls <code>%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe</code>, which is part of Windows. There is no SDK, no NuGet and no download. Its only references are .NET Framework 4 assemblies and Windows' own WinRT metadata (used for the built-in text reader).</li>
+<li>The pictures in <code>Art\app</code> are embedded as resources. You can sign your own build with an internal certificate or allowlist its hash.</li>
+</ul>
+
+<h2>2. What it touches (checked against the 0.9.1 Beta source)</h2>
+<table>
+<tr><td>Network</td><td><b>None.</b> There are no web, HTTP, socket or DNS calls anywhere in the source: no telemetry, no update checks, no uploads.</td></tr>
+<tr><td>Privileges</td><td>Runs as the signed-in user. No installer, service, driver, scheduled task or admin rights.</td></tr>
+<tr><td>Files written</td><td>The captures folder chosen in Settings: screenshots and recordings in monthly subfolders. <code>%LOCALAPPDATA%\Pixquill</code>: settings, the text-search index, and a "deleted" folder that makes Undo possible. A small <code>pixquill.log</code> next to the exe. Files the user saves on purpose with "Save as".</td></tr>
+<tr><td>Registry</td><td>Only <code>HKCU\…\CurrentVersion\Run</code>, and only when the user ticks "Start with Windows".</td></tr>
+<tr><td>Programs started</td><td><code>explorer.exe</code> ("Show in folder") and the default video player ("Play"). Nothing else (the developer test <code>rectest</code> may run <code>ffmpeg.exe</code> from the PATH to double-check recordings).</td></tr>
+<tr><td>Text, video</td><td>Text reading uses Windows' own OCR (<code>Windows.Media.Ocr</code>). Recording uses Windows' Media Foundation (<code>mfplat</code>, <code>mfreadwrite</code>, <code>mf.dll</code>); the microphone is opened only while recording, if picked.</td></tr>
+</table>
+
+<h2>3. Windows calls a scanner may notice, and why</h2>
+<table>
+<tr><td>Screen copy</td><td><code>BitBlt</code> / <code>GetDC</code>: taking screenshots is the purpose of the app. It only captures when the user presses the hotkey or clicks. <code>GetCursorInfo</code> / <code>DrawIconEx</code> draw the pointer into recordings.</td></tr>
+<tr><td>Global hotkey</td><td><code>RegisterHotKey</code>: one hotkey (Ctrl+Shift+X by default) that opens the capture screen. It is not a keyboard hook.</td></tr>
+<tr><td>Key state</td><td><code>GetAsyncKeyState</code> checks <b>only the Esc key</b>, and only during a scrolling capture, so the user can stop it. It is not a keylogger.</td></tr>
+<tr><td>Mouse</td><td><code>mouse_event</code> sends mouse-wheel scrolls and <code>SetCursorPos</code> parks the pointer, only during a scrolling capture. Arrow keys on the capture screen nudge the pointer.</td></tr>
+<tr><td>Windows</td><td><code>EnumWindows</code> / <code>GetWindowRect</code> find window outlines so a click captures a whole window. <code>SetWindowDisplayAffinity</code> keeps Pixquill's own floating bars and frames out of its captures and recordings.</td></tr>
+</table>
+
+<div class="cols" style="break-before: page">
+<div>
+<h2>4. Ways to check it</h2>
+<ul>
+<li>Read <code>Pixquill.cs</code>, or search it for network or registry use.</li>
+<li>Scan the exe or your own build with your antivirus.</li>
+<li>Run it in Windows Sandbox while watching it with Process Monitor and the firewall: it makes no network connections.</li>
+<li>Compare the file hash below with the copy you were given.</li>
+</ul>
+</div>
+<div>
+<h2>5. Removing it</h2>
+<ul>
+<li>Untick "Start with Windows" in the tray menu (or delete the HKCU Run value named Pixquill).</li>
+<li>Exit it from the tray menu, then delete its folder and <code>%LOCALAPPDATA%\Pixquill</code>.</li>
+<li>Captures stay in the captures folder until deleted.</li>
+</ul>
+</div>
+</div>
+
+<h2>6. Known limits, stated plainly</h2>
+<div class="warn">
+<ul style="margin: 0">
+<li>It is <b>beta software</b> (version 0.9.1). Features may change between builds; each new build has a new hash, so re-check it when you are given one.</li>
+<li>The exe is <b>not code-signed</b>, so SmartScreen warns on first run. Signing your own build avoids this.</li>
+<li>It is a personal project written with the help of an AI coding assistant. It has <b>not had an independent security review</b> and has no vendor support. The full source is provided so you can review it.</li>
+<li>It saves every screenshot to disk. If screens can show patient or other confidential information, point the captures folder at an approved, protected location and follow your retention rules.</li>
+</ul>
+</div>
+
+<h2>7. File hash (Pixquill.exe in Pixquill-0.9.1-Beta.zip)</h2>
+<p class="hash">SHA-256: c5298433e7b6d2fd8ef7009bddea57f1a18298e8e391e723e5db3b3f4a84a9fc</p>
+<p>Check it in PowerShell with <code>Get-FileHash .\Pixquill.exe -Algorithm SHA256</code>. A build you make yourself will have a different hash.</p>
+
+<div class="foot">Pixquill 0.9.1 Beta · December 2026 · MIT licence, provided as-is without warranty · Not affiliated with TechSmith or Microsoft.</div>
+</body>
+</html>
