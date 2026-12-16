@@ -22,9 +22,11 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Pixquill")]
 [assembly: System.Reflection.AssemblyProduct("Pixquill")]
-[assembly: System.Reflection.AssemblyVersion("0.9.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.9.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.9.1 Beta")]
+[assembly: System.Reflection.AssemblyCompany("Pierce Productions")]
+[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Pierce Productions. MIT licence.")]
+[assembly: System.Reflection.AssemblyVersion("0.9.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.9.3.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.9.3 Beta")]
 
 namespace Pixquill
 {
@@ -61,7 +63,29 @@ namespace Pixquill
     // ------------------------------------------------------------------ shared helpers
     static class App
     {
-        public const string VersionLabel = "0.9.1 Beta";   // shown to people; AssemblyVersion is 0.9.1.0
+        // Grid lines every 50 pixels of the picture, stronger every 100, starting at area's corner. Only
+        // drawn on screen, never into a capture. zoom = the scale already set on g.
+        public static void DrawGrid(Graphics g, Rectangle area, Rectangle part, float zoom)
+        {
+            const int step = 50;
+            var old = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None;
+            using (var thin = new Pen(Color.FromArgb(90, 90, 150, 210), 1f / zoom))
+            using (var strong = new Pen(Color.FromArgb(170, 60, 140, 220), 1f / zoom))
+            {
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    var pen = pass == 0 ? thin : strong;
+                    if (pass == 0 && step * zoom < 8) continue;   // zoomed far out: only the 100s
+                    for (int x = area.X + step; x < area.Right; x += step)
+                        if (((x - area.X) % 100 == 0) == (pass == 1) && x >= part.X - 1 && x <= part.Right) g.DrawLine(pen, x, part.Y, x, part.Bottom);
+                    for (int y = area.Y + step; y < area.Bottom; y += step)
+                        if (((y - area.Y) % 100 == 0) == (pass == 1) && y >= part.Y - 1 && y <= part.Bottom) g.DrawLine(pen, part.X, y, part.Right, y);
+                }
+            }
+            g.SmoothingMode = old;
+        }
+
+        public const string VersionLabel = "0.9.3 Beta";   // shown to people; AssemblyVersion is 0.9.3.0
         public static string SaveRoot { get { return Settings.Current.SaveFolder; } }
         public static string AppDir = Path.GetDirectoryName(Application.ExecutablePath);
         public static string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Pixquill");
@@ -2458,7 +2482,7 @@ namespace Pixquill
                 "1 – 8|Pick a colour", "Shift (while drawing)|Squares, circles, 45° lines" },
             new[] { "View",
                 "+  /  −|Zoom in / out (Ctrl too)", "Ctrl+mouse wheel|Zoom toward the pointer", "Ctrl+1|Actual size (100%)", "Ctrl+0|Fit in the window",
-                "Space+drag|Move around", "Middle-drag|Move around", "F9|Show / hide Recent", "Alt+↑ / Alt+↓|Newer / older capture",
+                "Space+drag|Move around", "Middle-drag|Move around", "Ctrl+G|Show / hide the grid", "F9|Show / hide Recent", "Alt+↑ / Alt+↓|Newer / older capture",
                 "F1|This sheet" },
             new[] { "Picture",
                 "Ctrl+Z / Ctrl+Y|Undo / redo", "Delete|Remove the selected shape", "Arrow keys|Nudge it (Shift: 10 px)", "Ctrl+C|Copy",
@@ -2466,7 +2490,7 @@ namespace Pixquill
                 "Esc|Step back (closes last)", "Recent: Del|Delete (with Undo)", "Recent: Ctrl/Shift-click|Pick several" },
             new[] { "Capturing (after the hotkey)",
                 "Drag|An area", "Click|A window", "Space|The whole screen", "R|The last area again", "T|Copy text instead",
-                "P|Pin instead", "S|Scroll by hand", "V|Record a video or GIF", "Esc|Cancel" },
+                "P|Pin instead", "S|Scroll by hand", "V|Record a video or GIF", "X|Crosshair on / off", "G|Grid on / off", "Esc|Cancel" },
         };
 
         public static void Open(Form owner)
@@ -2746,6 +2770,16 @@ namespace Pixquill
             y += bhgt + (int)(12 * App.Scale);
             var ver = new Label { Text = "Version " + App.VersionLabel + "  ·  free (MIT)  ·  Practice is also in the tray menu", AutoSize = true, Font = new Font("Segoe UI", 8.5f), ForeColor = Color.FromArgb(120, 120, 128), Location = new Point(pad, y) };
             Controls.Add(ver);
+            // maker's mark: the Pierce Productions wordmark, bottom right, level with the version line
+            var maker = App.Art("pierce-word");
+            if (maker != null)
+            {
+                int mh = (int)(20 * App.Scale), mw = maker.Width * mh / maker.Height;
+                var mp = new PictureBox { Image = maker, SizeMode = PictureBoxSizeMode.Zoom, BackColor = BackColor,
+                    Bounds = new Rectangle(W - pad - mw, y + ver.PreferredHeight - mh + (int)(2 * App.Scale), mw, mh) };
+                new ToolTip().SetToolTip(mp, "Made by Pierce Productions");
+                Controls.Add(mp);
+            }
             ClientSize = new Size(W, y + ver.PreferredHeight + pad);
         }
 
@@ -2858,6 +2892,7 @@ namespace Pixquill
         public Rectangle Result = Rectangle.Empty;   // in shot (client) coordinates
         Font small = new Font("Segoe UI", 9f), labelFont = new Font("Segoe UI Semibold", 9.5f), hintFont = new Font("Segoe UI", 11f);
         public bool TextMode, PinMode, ScrollMode, AutoScrollPage, VideoMode;
+        public bool Crosshair = Settings.Current.Crosshair, Grid = Settings.Current.CaptureGrid;
         public Rectangle LastArea = Rectangle.Empty;   // the last capture's area, in this picture's coordinates (R takes it again)
         string Hint
         {
@@ -2867,7 +2902,7 @@ namespace Pixquill
                 if (ScrollMode) return "SCROLL BY HAND:  drag over the part that scrolls (or click a window), then scroll it yourself and click Done   ·   S: back   ·   Esc: cancel";
                 if (TextMode) return "COPY TEXT:  drag over the text you want   \u00b7   Click a window   \u00b7   T: back to picture   \u00b7   Esc: cancel";
                 if (PinMode) return "PIN:  drag the area to keep on top   \u00b7   Click a window   \u00b7   P: back to picture   \u00b7   Esc: cancel";
-                return "Drag an area   \u00b7   Click a window   \u00b7   \u2193 on a window: whole scrolling page   \u00b7   Space: screen   \u00b7   T: text   \u00b7   P: pin   \u00b7   S: scroll by hand   \u00b7   V: video   \u00b7   R: last area again   \u00b7   Esc";
+                return "Drag an area   \u00b7   Click a window   \u00b7   \u2193 on a window: whole scrolling page   \u00b7   Space: screen   \u00b7   T: text   \u00b7   P: pin   \u00b7   S: scroll by hand   \u00b7   V: video   \u00b7   R: last area again   \u00b7   X: crosshair   \u00b7   G: grid   \u00b7   Esc";
             }
         }
         Size hintSize;
@@ -2890,9 +2925,9 @@ namespace Pixquill
             TopMost = true; ShowInTaskbar = false; KeyPreview = true;
             Cursor = Cursors.Cross; Text = "Pixquill capture";
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Opaque, true);
-            hintSize = TextRenderer.MeasureText(Hint, hintFont);
             var cur = Cursor.Position;
             hintMon = ToClient(Screen.FromPoint(cur).Bounds);
+            MeasureHint();
             mouse = new Point(cur.X - virt.X, cur.Y - virt.Y);
             hover = WindowAt(mouse);
         }
@@ -2929,6 +2964,17 @@ namespace Pixquill
             if (x + size > mon.Right) x = mouse.X - 22 - size;
             if (y + h > mon.Bottom) y = mouse.Y - 22 - h;
             return new Rectangle(x, y, size, h);
+        }
+
+        // smaller letters when the bar is wider than the monitor (small or scaled-up laptop screens)
+        void MeasureHint()
+        {
+            for (float pt = 11f; ; pt -= 0.5f)
+            {
+                hintFont.Dispose(); hintFont = new Font("Segoe UI", pt);
+                hintSize = TextRenderer.MeasureText(Hint, hintFont);
+                if (hintSize.Width + 60 <= hintMon.Width || pt <= 7f) return;
+            }
         }
 
         Rectangle HintRect()
@@ -2970,6 +3016,38 @@ namespace Pixquill
             Update();
         }
 
+        // the crosshair: across and down the monitor the pointer is on
+        IEnumerable<Rectangle> CrossStrips(Point p)
+        {
+            if (p.X <= -10000) yield break;
+            var mon = MonitorAt(p);
+            yield return new Rectangle(mon.X, p.Y - 1, mon.Width, 3);
+            yield return new Rectangle(p.X - 1, mon.Y, 3, mon.Height);
+        }
+
+        void PaintCrosshair(Graphics g)
+        {
+            var old = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None;
+            // a light line with a dark edge shows on any background
+            using (var edge = new SolidBrush(Color.FromArgb(150, 0, 0, 0)))
+            using (var line = new SolidBrush(Color.FromArgb(235, 255, 255, 255)))
+            {
+                foreach (var r in CrossStrips(mouse)) g.FillRectangle(edge, r);
+                foreach (var r in CrossStrips(mouse)) g.FillRectangle(line, r.Height == 3 ? new Rectangle(r.X, r.Y + 1, r.Width, 1) : new Rectangle(r.X + 1, r.Y, 1, r.Height));
+            }
+            g.SmoothingMode = old;
+        }
+
+        void PaintGrid(Graphics g, Rectangle clip)
+        {
+            foreach (var scr in Screen.AllScreens)
+            {
+                var mon = ToClient(scr.Bounds);
+                var part = Rectangle.Intersect(mon, clip);
+                if (part.Width > 0 && part.Height > 0) App.DrawGrid(g, mon, part, 1f);
+            }
+        }
+
         List<Rectangle> Decor()
         {
             var l = new List<Rectangle>();
@@ -2977,6 +3055,8 @@ namespace Pixquill
             if (!hi.IsEmpty) { l.AddRange(Edges(hi)); l.Add(LabelRect(hi)); }
             var m = MagRect(); m.Inflate(2, 2); l.Add(m);
             l.Add(HintRect());
+            // makes each mouse move redraw the whole monitor: about 7 ms at 2560 x 1440, quicker than strip by strip
+            if (Crosshair) l.AddRange(CrossStrips(mouse));
             var a = ArrowRect(); if (!a.IsEmpty) { a.Inflate(4, 4); l.Add(a); }
             return l;
         }
@@ -3021,9 +3101,14 @@ namespace Pixquill
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
+            if (Grid) PaintGrid(g, clip);
             if (!hi.IsEmpty)
             {
                 using (var p = new Pen(App.Accent, 2f)) g.DrawRectangle(p, hi.X - 1, hi.Y - 1, hi.Width + 1, hi.Height + 1);
+            }
+            if (Crosshair) PaintCrosshair(g);
+            if (!hi.IsEmpty)
+            {
                 var lr = LabelRect(hi);
                 using (var path = App.RoundRect(lr, 5))
                 using (var b = new SolidBrush(Color.FromArgb(230, 20, 20, 24))) g.FillPath(b, path);
@@ -3116,13 +3201,15 @@ namespace Pixquill
             if (e.KeyCode == Keys.Space) { Finish(MonitorAt(mouse)); return; }
             if (e.KeyCode == Keys.Enter && !down) { Finish(hover); return; }
             if (e.KeyCode == Keys.R && !down && !LastArea.IsEmpty) { Finish(LastArea); return; }
+            if (e.KeyCode == Keys.X) { Crosshair = !Crosshair; Settings.Current.Crosshair = Crosshair; Settings.Current.Save(); Invalidate(); return; }
+            if (e.KeyCode == Keys.G) { Grid = !Grid; Settings.Current.CaptureGrid = Grid; Settings.Current.Save(); Invalidate(); return; }
             if (e.KeyCode == Keys.T || e.KeyCode == Keys.P || e.KeyCode == Keys.S || e.KeyCode == Keys.V)
             {
                 Invalidate(HintRect());
                 var oldArrow = ArrowRect(); if (!oldArrow.IsEmpty) { oldArrow.Inflate(4, 4); Invalidate(oldArrow); }
                 bool t = e.KeyCode == Keys.T && !TextMode, p = e.KeyCode == Keys.P && !PinMode, s = e.KeyCode == Keys.S && !ScrollMode, v = e.KeyCode == Keys.V && !VideoMode;
                 TextMode = t; PinMode = p; ScrollMode = s; VideoMode = v;
-                hintSize = TextRenderer.MeasureText(Hint, hintFont);
+                MeasureHint();
                 Invalidate(HintRect()); Update();
                 return;
             }
@@ -4161,6 +4248,9 @@ namespace Pixquill
             more.DropDownItems.Add(recentItem);
             namesItem = new ToolStripMenuItem("Show tool names", null, delegate { ShowToolNames(!Settings.Current.ShowToolNames); }) { Checked = Settings.Current.ShowToolNames };
             more.DropDownItems.Add(namesItem);
+            gridItem = new ToolStripMenuItem("Show grid", null, delegate { ShowGrid(!Settings.Current.EditorGrid); }) { Checked = Settings.Current.EditorGrid, ShortcutKeyDisplayString = "Ctrl+G" };
+            more.DropDownItems.Add(gridItem);
+            more.DropDownOpening += delegate { gridItem.Checked = Settings.Current.EditorGrid; };   // another editor may have changed it
             more.DropDownItems.Add(new ToolStripMenuItem("Keyboard shortcuts", null, delegate { ShortcutsForm.Open(this); }) { ShortcutKeyDisplayString = "F1" });
             App.MenuIcons(more.DropDown, "Save a copy", "menu-saveas", "Show in folder", "menu-showfolder", "Open the library", "menu-library", "Show recent", "more-recent", "Keyboard shortcuts", "menu-settings");
             t.Items.Add(more);
@@ -4287,6 +4377,14 @@ namespace Pixquill
             Settings.Current.ShowToolNames = on; Settings.Current.Save();
             if (namesItem != null) namesItem.Checked = on;
             ApplyToolNames();
+        }
+
+        ToolStripMenuItem gridItem;
+        void ShowGrid(bool on)
+        {
+            Settings.Current.EditorGrid = on; Settings.Current.Save();
+            foreach (var ed in Application.OpenForms.OfType<Editor>()) ed.canvas.Invalidate();
+            msg.Text = on ? "Grid on: lines every 50 pixels, not saved in the picture" : "Grid off";
         }
 
         void ApplyToolNames()
@@ -4619,6 +4717,11 @@ namespace Pixquill
                     float bw = doc.Fx.BorderWidth; var inner = area; inner.Inflate(-bw / 2, -bw / 2);
                     using (var bp = doc.Fx.Outline(inner)) using (var pen = new Pen(doc.Fx.BorderColor, bw) { LineJoin = LineJoin.Round }) g.DrawPath(pen, bp);
                 }
+            }
+            if (Settings.Current.EditorGrid)
+            {
+                var all = new Rectangle(0, 0, doc.Base.Width, doc.Base.Height);
+                App.DrawGrid(g, all, all, zoom);
             }
             if (drawing != null && (drawing.Kind == Tool.Crop || drawing.Kind == Tool.Spotlight))
             {
@@ -5337,6 +5440,7 @@ namespace Pixquill
                 case Keys.P: SetTool(Tool.Stamp); return true;
                 case Keys.F1: ShortcutsForm.Open(this); return true;
                 case Keys.G: SetTool(Tool.Spotlight); return true;
+                case Keys.Control | Keys.G: ShowGrid(!Settings.Current.EditorGrid); return true;
                 case Keys.B: SetTool(Tool.Blur); return true;
                 case Keys.Shift | Keys.B: BlurAllText(); return true;
                 case Keys.Control | Keys.Shift | Keys.B: BlurPrivate(); return true;
@@ -6890,6 +6994,9 @@ namespace Pixquill
         public string Format = "png";
 
         public bool ShowRecent = true;      // the editor's "Recent" strip of thumbnails on the right
+        public bool Crosshair = true;       // capture screen: lines across the screen through the pointer (X)
+        public bool CaptureGrid = false;    // capture screen: grid (G)
+        public bool EditorGrid = false;     // editor: grid over the picture, never saved into it (Ctrl+G)
         public bool ShowToolNames = false;  // short names under the editor's tool icons
         // screen recording
         public string RecordFormat = "mp4"; // "mp4" or "gif"
@@ -7572,10 +7679,12 @@ namespace Pixquill
                 var cur = new Point(win.X + 420, win.Y + 300);
                 using (var ov = new Overlay(desk, virt, new List<Rectangle> { win }, false))
                 {
-                    foreach (var mode in new[] { "hover", "drag", "text", "video" })
+                    ov.Crosshair = true;
+                    foreach (var mode in new[] { "hover", "drag", "grid", "text", "video" })
                     {
+                        ov.Grid = mode == "grid";
                         if (mode == "hover") ov.Simulate(cur, null);
-                        else if (mode == "drag") ov.Simulate(new Point(win.X + 860, win.Y + 520), new Point(win.X + 420, win.Y + 60));
+                        else if (mode == "drag" || mode == "grid") ov.Simulate(new Point(win.X + 860, win.Y + 520), new Point(win.X + 420, win.Y + 60));
                         else if (mode == "text") { ov.TextMode = true; ov.Simulate(new Point(win.X + 830, win.Y + 410), new Point(win.X + 450, win.Y + 80)); }
                         else { ov.TextMode = false; ov.VideoMode = true; ov.Simulate(new Point(win.X + 860, win.Y + 520), new Point(win.X + 20, win.Y + 20)); }
                         using (var b = new Bitmap(desk.Width, desk.Height, PixelFormat.Format32bppPArgb))
@@ -7589,6 +7698,7 @@ namespace Pixquill
 
             // the editor with a few marks
             var ed = new Editor((Bitmap)pic.Clone(), Path.Combine(dir, "order-48213.png"), Screen.PrimaryScreen.Bounds, "Copied to clipboard  ·  Saved order-48213.png") { NoSave = true };
+            Settings.Current.EditorGrid = false;
             ed.HideRecentForTest();
             ed.Location = new Point(-30000, -30000); ed.Size = new Size(1240, 720); ed.Show(); pump(0.3);
             var red = Editor.Palette[0]; var blue = Editor.Palette[4];
@@ -7608,6 +7718,7 @@ namespace Pixquill
                 using (var top = b.Clone(new Rectangle(0, 0, b.Width, (int)(120 * App.Scale)), PixelFormat.Format32bppArgb)) top.Save(Path.Combine(dir, "toolbar-names.png"), ImageFormat.Png);
             }
             ed.NamesForTest(false);
+            Settings.Current.EditorGrid = true; ed.Refresh(); pump(0.2); snap(ed, "editor-grid"); Settings.Current.EditorGrid = false;   // not saved: this run only
             var imenu = ed.ImageMenuForTest(); imenu.Show(new Point(40, 40)); pump(0.25);
             using (var b = new Bitmap(imenu.Width, imenu.Height)) { using (var g = Graphics.FromImage(b)) g.CopyFromScreen(imenu.Bounds.Location, Point.Empty, imenu.Size); b.Save(Path.Combine(dir, "image-menu.png"), ImageFormat.Png); }
             imenu.Close();

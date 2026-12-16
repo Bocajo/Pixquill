@@ -1,5 +1,22 @@
 # Pixquill changelog
 
+## 0.9.3 Beta – 16 December 2026
+
+- Pixquill now names its maker, **Pierce Productions**: a small wordmark on the welcome / About window,
+  Company and Copyright in the exe's file details, and a line in the README, LICENSE, user guide, handbook and
+  IT fact sheet. Nothing else changed: same features, same files touched, still no network code.
+- The exe is now signed (Authenticode) with a self-signed **Pierce Productions** certificate. Windows
+  doesn't trust a self-signed certificate, so it still says "Unknown publisher" until it is signed
+  with a certificate from a certificate authority.
+
+## 0.9.2 Beta – 14 December 2026
+
+- **Crosshair** on the capture screen: lines run across the whole screen through the pointer, so you can
+  line an area up with things far away. **X** turns it off or on.
+- **Grid** on the capture screen (**G**) and in the editor (**Ctrl+G**, or More → Show grid), with a line
+  every 50 pixels and a stronger one every 100. It is never part of the saved or copied picture.
+- The bar of keys at the top of the capture screen shrinks to fit small or scaled-up screens.
+
 ## 0.9.1 Beta – 8 December 2026
 
 ### Recording is built in

@@ -1,9 +1,11 @@
 blur-all-text.png
 capture-drag.png
+capture-grid.png
 capture-hover.png
 capture-text.png
 capture-video.png
 countdown.png
+editor-grid.png
 editor.png
 fx-round-shadow.png
 fx-torn.png

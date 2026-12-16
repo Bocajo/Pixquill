@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pixquill 0.9.1 Beta – Security fact sheet for IT</title>
+<title>Pixquill 0.9.3 Beta – Security fact sheet for IT</title>
 <style>
 @page { size: Letter; margin: 0.55in 0.6in; }
 * { box-sizing: border-box; }
@@ -31,20 +31,20 @@ td:first-child { width: 24%; font-weight: 600; color: #0B2A5B; }
 <body>
 <div class="head">
 <img src="../Art/app/logo-128.png" alt="Pixquill logo">
-<div><h1>Pixquill 0.9.1 Beta – security fact sheet for IT</h1>
-<div class="sub">A free, open-source (MIT) screenshot, mark-up and screen-recording tool for Windows 10 and 11</div></div>
+<div><h1>Pixquill 0.9.3 Beta – security fact sheet for IT</h1>
+<div class="sub">A free, open-source (MIT) screenshot, mark-up and screen-recording tool for Windows 10 and 11 · Made by Pierce Productions</div></div>
 </div>
 
 <div class="box"><b>In short:</b> Pixquill has no network code, needs no admin rights, installs nothing, and is one readable source file that you can review and compile yourself with the C# compiler already in Windows. You never need to trust a pre-built exe.</div>
 
 <h2>1. Build it yourself from source</h2>
 <ul>
-<li>The whole program is one C# file, <code>Pixquill.cs</code> (about 8,100 lines), plus icon pictures. They are all in <code>Pixquill-0.9.1-Beta-source.zip</code>.</li>
+<li>The whole program is one C# file, <code>Pixquill.cs</code> (about 8,200 lines), plus icon pictures. They are all in <code>Pixquill-0.9.3-Beta-source.zip</code>.</li>
 <li>To build, run <code>Build.ps1</code> in PowerShell. It calls <code>%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe</code>, which is part of Windows. There is no SDK, no NuGet and no download. Its only references are .NET Framework 4 assemblies and Windows' own WinRT metadata (used for the built-in text reader).</li>
 <li>The pictures in <code>Art\app</code> are embedded as resources. You can sign your own build with an internal certificate or allowlist its hash.</li>
 </ul>
 
-<h2>2. What it touches (checked against the 0.9.1 Beta source)</h2>
+<h2>2. What it touches (checked against the 0.9.3 Beta source)</h2>
 <table>
 <tr><td>Network</td><td><b>None.</b> There are no web, HTTP, socket or DNS calls anywhere in the source: no telemetry, no update checks, no uploads.</td></tr>
 <tr><td>Privileges</td><td>Runs as the signed-in user. No installer, service, driver, scheduled task or admin rights.</td></tr>
@@ -86,17 +86,17 @@ td:first-child { width: 24%; font-weight: 600; color: #0B2A5B; }
 <h2>6. Known limits, stated plainly</h2>
 <div class="warn">
 <ul style="margin: 0">
-<li>It is <b>beta software</b> (version 0.9.1). Features may change between builds; each new build has a new hash, so re-check it when you are given one.</li>
-<li>The exe is <b>not code-signed</b>, so SmartScreen warns on first run. Signing your own build avoids this.</li>
-<li>It is a personal project written with the help of an AI coding assistant. It has <b>not had an independent security review</b> and has no vendor support. The full source is provided so you can review it.</li>
+<li>It is <b>beta software</b> (version 0.9.3). Features may change between builds; each new build has a new hash, so re-check it when you are given one.</li>
+<li>The exe is signed with a <b>self-signed</b> Pierce Productions certificate, not one from a certificate authority, so Windows still shows "Unknown publisher" and SmartScreen warns on first run. Please don't add that certificate to your trusted roots; sign your own build or allowlist the hash below instead.</li>
+<li>It is made by Pierce Productions, a small independent studio, with the help of an AI coding assistant. It has <b>not had an independent security review</b> and has no vendor support. The full source is provided so you can review it.</li>
 <li>It saves every screenshot to disk. If screens can show patient or other confidential information, point the captures folder at an approved, protected location and follow your retention rules.</li>
 </ul>
 </div>
 
-<h2>7. File hash (Pixquill.exe in Pixquill-0.9.1-Beta.zip)</h2>
-<p class="hash">SHA-256: c5298433e7b6d2fd8ef7009bddea57f1a18298e8e391e723e5db3b3f4a84a9fc</p>
+<h2>7. File hash (Pixquill.exe in Pixquill-0.9.3-Beta.zip)</h2>
+<p class="hash">SHA-256: dfad1fee6ba559a02cf4548443cb6049ff7b0a42da313e6d2a34a503f16435ff</p>
 <p>Check it in PowerShell with <code>Get-FileHash .\Pixquill.exe -Algorithm SHA256</code>. A build you make yourself will have a different hash.</p>
 
-<div class="foot">Pixquill 0.9.1 Beta · December 2026 · MIT licence, provided as-is without warranty · Not affiliated with TechSmith or Microsoft.</div>
+<div class="foot">Pixquill 0.9.3 Beta · December 2026 · Pierce Productions · MIT licence, provided as-is without warranty · Not affiliated with TechSmith or Microsoft.</div>
 </body>
 </html>

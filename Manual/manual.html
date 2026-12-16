@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pixquill 0.9.1 Beta User Guide</title>
+<title>Pixquill 0.9.3 Beta User Guide</title>
 <style>
 @page { size: Letter; margin: 0.7in 0.75in 0.75in 0.75in; }
 * { box-sizing: border-box; }
@@ -45,7 +45,8 @@ td:first-child { white-space: nowrap; width: 28%; }
 <img src="../Art/readme-banner.png" alt="Pixquill: Capture. Mark up. Share.">
 <h1>Pixquill User Guide</h1>
 <p class="sub">Screenshots, mark-up and screen recording for Windows. Free, and nothing you capture ever leaves your PC.</p>
-<div class="meta">Version 0.9.1 Beta · December 2026 · This is beta software: features may change and you may find bugs. Pixquill is free and open source under the MIT licence. It is not affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). Every picture in this guide uses a made-up order screen.</div>
+<div class="maker" style="display:flex;align-items:flex-end;justify-content:flex-end;gap:10px;margin-top:auto;padding-bottom:10pt"><span style="font:9pt 'Segoe UI', Arial, sans-serif;color:#4E5A6B;padding-bottom:6px">a free tool from</span><img src="../Art/brand/pierce_logo_navy.svg" alt="Pierce Productions" style="height:46px;width:auto;border-radius:0"></div>
+<div class="meta" style="margin-top:0">Version 0.9.3 Beta · December 2026 · Made by Pierce Productions. This is beta software: features may change and you may find bugs. Pixquill is free and open source under the MIT licence. It is not affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). Every picture in this guide uses a made-up order screen.</div>
 </section>
 
 <h2 id="contents">Contents</h2>
@@ -66,7 +67,7 @@ td:first-child { white-space: nowrap; width: 28%; }
 <p class="lead">Pixquill is one small program. There is nothing to install and no account to make.</p>
 <h3>Run it</h3>
 <ol>
-<li>Unzip <b>Pixquill-0.9.1-Beta.zip</b> into any folder, for example your Documents folder.</li>
+<li>Unzip <b>Pixquill-0.9.3-Beta.zip</b> into any folder, for example your Documents folder.</li>
 <li>Double-click <b>Pixquill.exe</b>. It needs Windows 10 or 11 and nothing else.</li>
 <li>If Windows shows <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. Windows says this about any program that isn't signed by a company.</li>
 </ol>
@@ -115,6 +116,8 @@ td:first-child { white-space: nowrap; width: 28%; }
 <tr><td><kbd>P</kbd>, then drag</td><td>Pin the area on top of everything</td></tr>
 <tr><td><kbd>V</kbd>, then drag</td><td>Record a video or GIF of the area</td></tr>
 <tr><td>Arrow keys</td><td>Nudge the pointer 1 pixel (10 with <kbd>Shift</kbd>)</td></tr>
+<tr><td><kbd>X</kbd></td><td>Turn the crosshair on or off</td></tr>
+<tr><td><kbd>G</kbd></td><td>Show or hide a grid</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Cancel</td></tr>
 </table>
 <div class="two">
@@ -122,6 +125,9 @@ td:first-child { white-space: nowrap; width: 28%; }
 <figure><figcaption>Press T to copy text: drag over the words you want.</figcaption><img src="shots/capture-text.png" alt="Copy text mode"></figure>
 </div>
 <p>Every capture is <b>saved</b> to your captures folder, <b>copied</b> to the clipboard so you can paste it straight away, and <b>opened in the editor</b>.</p>
+<h3>Crosshair and grid</h3>
+<p>The <b>crosshair</b> runs across the whole screen through the pointer, so you can line an area up with things far away. Press <kbd>X</kbd> to turn it off or on. Press <kbd>G</kbd> for a <b>grid</b> with a line every 50 pixels and a stronger one every 100. Neither ends up in your picture, and Pixquill remembers your choice.</p>
+<figure><figcaption>The grid and crosshair while dragging an area.</figcaption><img src="shots/capture-grid.png" alt="Capture screen with grid and crosshair" style="max-width: 78%"></figure>
 <h3>Whole scrolling pages</h3>
 <p>Point at a window that scrolls and click the blue <b>↓ Scrolling capture</b> button. Pixquill scrolls to the top, then down the page, and joins it into one tall picture. Move the mouse or press <kbd>Esc</kbd> to stop early. If the page won't scroll by itself, press <kbd>S</kbd>, drag over the part that scrolls, scroll it yourself and click <b>Done</b>.</p>
 <div class="tip"><b>Tip:</b> select just the part that scrolls, not the whole browser. Pages with videos or moving parts can stop a scrolling capture early.</div>
@@ -153,6 +159,7 @@ td:first-child { white-space: nowrap; width: 28%; }
 <li><kbd>1</kbd>–<kbd>8</kbd> pick a colour. The three line buttons set the size.</li>
 <li><kbd>Delete</kbd> removes the selected mark. <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.</li>
 <li><b>Zoom</b> with − / + / Fit at the bottom right, or <kbd>Ctrl</kbd>+mouse wheel. Hold <kbd>Space</kbd> and drag to move around.</li>
+<li><b>Grid</b>: <kbd>Ctrl</kbd>+<kbd>G</kbd> (or More → Show grid) puts a grid over the picture to help line marks up. It is never saved or copied with the picture.</li>
 </ul>
 <h3>Finishing</h3>
 <p><kbd>Ctrl</kbd>+<kbd>C</kbd> copies the marked-up picture. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (or <b>Done</b>) saves, copies and closes. <kbd>Ctrl</kbd>+<kbd>S</kbd> saves a copy somewhere else. Your changes are saved when the editor closes.</p>
@@ -254,7 +261,7 @@ td:first-child { white-space: nowrap; width: 28%; }
 <li>a screenshot if you can take one (with anything private blurred);</li>
 <li>the <b>pixquill.log</b> file from the folder Pixquill.exe is in, and the version from the tray menu → <b>About Pixquill</b>.</li>
 </ul>
-<p class="small">Pixquill 0.9.1 Beta · Provided as-is, without warranty. Free and open source under the MIT licence. Not affiliated with TechSmith or Microsoft. Snagit is a trademark of TechSmith Corporation; Windows is a trademark of Microsoft Corporation.</p>
+<p class="small">Pixquill 0.9.3 Beta · Made by Pierce Productions · Provided as-is, without warranty. Free and open source under the MIT licence. Not affiliated with TechSmith or Microsoft. Snagit is a trademark of TechSmith Corporation; Windows is a trademark of Microsoft Corporation.</p>
 
 </body>
 </html>

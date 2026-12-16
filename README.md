@@ -6,8 +6,8 @@ A free screenshot and markup tool for Windows. Capture any part of the screen, m
 up, pin it on top, capture whole scrolling pages, record the screen as a video or GIF,
 copy the text out of it, and search every capture you've ever taken by the words in it.
 
-Pixquill is free and open source under the MIT licence (see `LICENSE`). It is not
-affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). This is **version 0.9.1 Beta**;
+Pixquill is made by **Pierce Productions**. It is free and open source under the MIT licence (see `LICENSE`). It is not
+affiliated with TechSmith (Snagit) or Microsoft (Snipping Tool). This is **version 0.9.3 Beta**;
 see `CHANGELOG.md` for what's new.
 
 > **Beta software.** Pixquill works well day to day, but it is still a beta: features may change
@@ -37,7 +37,13 @@ On the capture screen:
 | P, then drag | Pin the area on top of everything |
 | V, then drag | Record a video or GIF of the area (see below) |
 | Arrow keys | Nudge the pointer by 1 pixel (10 with Shift) |
+| X | Turn the crosshair on or off |
+| G | Show or hide a grid |
 | Esc | Cancel |
+
+The crosshair runs across the whole screen through the pointer, so you can line an area up with
+things far away. Grid lines are 50 pixels apart, stronger every 100. Neither ends up in the picture,
+and Pixquill remembers your choice.
 
 Every capture is saved, copied to the clipboard and opened in the editor.
 
@@ -82,6 +88,8 @@ names under the toolbar icons.
   Ctrl+Enter saves, copies and closes.
 - **Zoom** with − / + / Fit at the bottom right, the + and − keys, Ctrl+1 (100%), Ctrl+0 (fit),
   or Ctrl+mouse wheel. Hold **Space and drag** (or drag with the middle button) to move around.
+- **More → Show grid** (Ctrl+G) puts a grid over the picture to help line things up. It is never saved
+  or copied with the picture.
 - **Effects** adds a border, drop shadow, rounded corners or a torn edge, and can make the
   saved or copied picture smaller for email and chat.
 - **Blur private details** looks for dates, phone numbers, emails and ID numbers. It can't
@@ -124,7 +132,9 @@ Self-tests that don't touch your screen:
 ## Notes
 
 - Pixquill never sends your pictures anywhere. See `PRIVACY.md`.
-- Antivirus or Windows SmartScreen may warn about an unsigned app that captures the
-  screen and uses a global hotkey. The full source is here to check.
+- Antivirus or Windows SmartScreen may warn about an app that captures the screen and
+  uses a global hotkey. The beta exe is signed with a self-signed Pierce Productions
+  certificate, which Windows doesn't trust yet, so it still shows "Unknown publisher".
+  The full source is here to check.
 - Scrolling capture works best when you select just the part that scrolls. Pages with
   videos or animations can stop it early.
